@@ -6,7 +6,8 @@ export type GddCollectionName =
   | "narrativa"
   | "progresion"
   | "interfaz"
-  | "contenido";
+  | "contenido"
+  | "investigacion-css";
 
 interface GddCollectionConfig {
   name: GddCollectionName;
@@ -60,6 +61,11 @@ const GDD_COLLECTIONS: GddCollectionConfig[] = [
     name: "contenido",
     label: "Contenido",
     path: "/gdd/contenido/",
+  },
+  {
+    name: "investigacion-css",
+    label: "Investigación CSS",
+    path: "/gdd/investigacion-css/",
   },
 ];
 

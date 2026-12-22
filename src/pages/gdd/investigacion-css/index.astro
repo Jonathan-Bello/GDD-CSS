@@ -1,0 +1,50 @@
+---
+import Layout from "@layouts/Layout.astro";
+import GddSidebar from "@components/gdd/GddSidebar.astro";
+import { getGddCollections, getSortedCollectionEntries } from "@utils/gddCollections";
+
+const collections = await getGddCollections();
+const entries = await getSortedCollectionEntries("investigacion-css");
+const statusClass = {
+  "Mecánica activa": "border-emerald-400/30 bg-emerald-400/10 text-emerald-200",
+  "Aplicación técnica": "border-sky-400/30 bg-sky-400/10 text-sky-200",
+  "Iteración propuesta": "border-amber-400/30 bg-amber-400/10 text-amber-200",
+};
+
+const matrix = [
+  ["fill, color, background-color", "Afinidad cromática y lectura de objetivos", "Mecánica activa"],
+  ["width, height, border-radius", "Construcción y forma de munición", "Mecánica activa"],
+  ["opacity, stroke", "Estados visuales y lectura de escenario", "Aplicación técnica"],
+  ["z-index", "Jerarquía de capas en el reto de enemigos", "Mecánica activa"],
+  ["position, transform, scale", "Ubicación, variación y respuesta visual", "Aplicación técnica"],
+  ["transition-duration", "Ritmo y retroalimentación temporal", "Iteración propuesta"],
+] as const;
+---
+
+<Layout title="Investigación CSS | Citadel of the Solar Souls" description="Análisis académico de las propiedades CSS investigadas y aplicadas en Citadel of the Solar Souls.">
+  <section class="bg-bg-base px-4 py-10 md:px-6 md:py-14">
+    <div class="container mx-auto grid gap-6 xl:grid-cols-[320px_minmax(0,1fr)] xl:items-start">
+      <GddSidebar collections={collections} />
+      <main class="space-y-6">
+        <section class="overflow-hidden rounded-4xl border border-border-organic/20 bg-bg-elevated/70 p-6 shadow-[0_28px_90px_rgba(26,26,26,0.25)] backdrop-blur md:p-10">
+          <p class="font-text text-sm font-semibold uppercase tracking-[0.24em] text-accent-strong">Investigación aplicada</p>
+          <h1 class="mt-3 font-title text-3xl font-bold text-text-primary md:text-5xl">CSS como lenguaje de juego</h1>
+          <p class="mt-5 max-w-4xl font-text text-base leading-8 text-text-secondary md:text-lg">Esta sección registra cómo las propiedades de CSS se estudian, traducen y prueban dentro del prototipo. Las fichas articulan la definición normativa, la intención pedagógica, el sistema del juego y la evidencia audiovisual disponible.</p>
+          <div class="mt-7 grid gap-3 md:grid-cols-3">
+            {Object.entries(statusClass).map(([label, className]) => <span class={`rounded-2xl border px-4 py-3 font-text text-sm font-semibold ${className}`}>{label}</span>)}
+          </div>
+        </section>
+
+        <section class="rounded-4xl border border-border-organic/20 bg-bg-overlay/70 p-6 md:p-8">
+          <h2 class="font-title text-2xl font-bold text-text-primary">Metodología y matriz de análisis</h2>
+          <p class="mt-3 font-text leading-7 text-text-secondary">Cada caso contrasta la especificación de MDN con el GDD, escenas y scripts del prototipo, y una captura de gameplay. El estado identifica si el comportamiento es una mecánica jugable, una aplicación visual/técnica o una línea de desarrollo posterior.</p>
+          <div class="mt-6 overflow-x-auto"><table class="w-full min-w-[620px] border-collapse font-text text-sm"><thead class="text-left text-text-primary"><tr class="border-b border-border-organic/25"><th class="p-3">Propiedades</th><th class="p-3">Sistema analizado</th><th class="p-3">Estado</th></tr></thead><tbody>{matrix.map(([properties, system, status]) => <tr class="border-b border-border-organic/15"><td class="p-3 font-mono text-accent-strong">{properties}</td><td class="p-3 text-text-secondary">{system}</td><td class="p-3"><span class={`rounded-full border px-3 py-1 text-xs font-semibold ${statusClass[status]}`}>{status}</span></td></tr>)}</tbody></table></div>
+        </section>
+
+        <section class="grid gap-4 md:grid-cols-2">
+          {entries.map((entry) => <a href={`/gdd/investigacion-css/${entry.id}/`} class="rounded-3xl border border-border-organic/20 bg-bg-elevated/70 p-6 transition hover:border-border-organic/45 hover:bg-bg-overlay/80"><p class="font-text text-xs font-semibold uppercase tracking-[.2em] text-accent-strong">Propiedad {entry.data.order}</p><h2 class="mt-3 font-title text-2xl font-bold text-text-primary">{entry.data.title}</h2><p class="mt-3 font-text leading-7 text-text-secondary">{entry.data.description}</p></a>)}
+        </section>
+      </main>
+    </div>
+  </section>
+</Layout>

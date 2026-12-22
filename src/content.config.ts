@@ -109,6 +109,21 @@ const contenidoCollection = defineCollection({
   }),
 });
 
+const investigacionCssCollection = defineCollection({
+  loader: glob({
+    base: "./src/content/investigacion-css",
+    pattern: "**/*.md",
+  }),
+  schema: z.object({
+    id: z.string(),
+    title: z.string(),
+    description: z.string(),
+    date: z.date(),
+    author: reference("authors"),
+    order: z.number().int().nonnegative(),
+  }),
+});
+
 export const collections = {
   authors: authorsCollection,
   general: entradasCollection,
@@ -117,4 +132,5 @@ export const collections = {
   progresion: progresionCollection,
   interfaz: interfazCollection,
   contenido: contenidoCollection,
+  "investigacion-css": investigacionCssCollection,
 };
